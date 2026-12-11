@@ -1,0 +1,6 @@
+Binarios compilados (ESP-IDF v5.3.2, fw 3.0.0, 1 TC na fase A, IP 192.168.1.50, idMU 1, pacotes 99/x em UDP broadcast porta 5000, 100/10 na porta 5002, comandos na porta 5003).
+Gravar sem instalar o ESP-IDF (pip install esptool):
+
+  python -m esptool --chip esp32 -p COM5 -b 460800 write_flash --flash_mode dio --flash_size 4MB --flash_freq 40m 0x1000 bootloader.bin 0x8000 partition-table.bin 0x10000 modulo1_ied.bin
+
+Para mudar IP/MAC/pinos e preciso recompilar (main/app_config.h).
